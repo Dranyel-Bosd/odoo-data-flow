@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tree View for odf.flow.project -->
+    <record id="view_odf_flow_project_tree" model="ir.ui.view">
+        <field name="name">odf.flow.project.tree</field>
+        <field name="model">odf.flow.project</field>
+        <field name="arch" type="xml">
+            <tree string="Flow Projects">
+                <field name="name"/>
+                <field name="source_connection_id"/>
+                <field name="destination_connection_id"/>
+                <field name="flow_file_path"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View for odf.flow.project -->
+    <record id="view_odf_flow_project_form" model="ir.ui.view">
+        <field name="name">odf.flow.project.form</field>
+        <field name="model">odf.flow.project</field>
+        <field name="arch" type="xml">
+            <form string="Flow Project">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="source_connection_id"/>
+                        <field name="destination_connection_id"/>
+                        <field name="flow_file_path"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action for odf.flow.project -->
+    <record id="action_odf_flow_project" model="ir.actions.act_window">
+        <field name="name">Flow Projects</field>
+        <field name="res_model">odf.flow.project</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menu for Flow Projects -->
+    <menuitem id="menu_odf_flow_project" name="Flow Projects" parent="menu_odf_root" action="action_odf_flow_project"/>
+</odoo>
